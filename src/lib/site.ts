@@ -7,6 +7,7 @@ export const siteUrl = (
 
 export const nav = [
   { href: "/case-studies", label: "Key Achievements" },
+  { href: "/learnings", label: "Learnings" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;

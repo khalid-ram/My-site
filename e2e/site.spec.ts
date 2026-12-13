@@ -9,7 +9,7 @@ const isPublished = (f: string) => /^status: published$/m.test(fs.readFileSync(p
 const caseStudies = caseFiles.filter(isPublished).map((f) => f.replace(/\.mdx$/, ""));
 const hiddenCaseStudies = caseFiles.filter((f) => !isPublished(f)).map((f) => f.replace(/\.mdx$/, ""));
 
-const staticPages = ["/", "/case-studies", "/about", "/contact"];
+const staticPages = ["/", "/case-studies", "/learnings", "/about", "/contact"];
 const allPages = [...staticPages, ...caseStudies.map((s) => `/case-studies/${s}`)];
 
 test("only the designed case studies are published", () => {
@@ -279,3 +279,10 @@ for (const url of [...staticPages, "/case-studies/aqarmap-pro"]) {
     expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(" | ")}`)).toEqual([]);
   });
 }
+
+test("learnings page lists certifications", async ({ page }) => {
+  await page.goto("/learnings");
+  await expect(page.getByRole("heading", { level: 1, name: "Learnings" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 3, name: "Product Discovery" })).toBeVisible();
+  await expect(page.locator("main li h3")).toHaveCount(8);
+});
